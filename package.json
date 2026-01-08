@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-flowagenda",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "n8n community node for Flow Agenda - booking and appointment management integration",
   "keywords": [
     "n8n-community-node-package",

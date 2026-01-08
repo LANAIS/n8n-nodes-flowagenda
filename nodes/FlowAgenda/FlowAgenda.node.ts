@@ -16,7 +16,7 @@ export class FlowAgenda implements INodeType {
             name: 'Flow Agenda',
         },
         inputs: ['main'],
-        outputs: ['main'],
+        outputs: ['main', 'ai_tool'],
         credentials: [
             {
                 name: 'flowAgendaApi',
@@ -73,6 +73,7 @@ export class FlowAgenda implements INodeType {
                         name: 'Get All',
                         value: 'getAll',
                         action: 'Get all professionals',
+                        description: 'Retrieve a list of all available professionals from Flow Agenda',
                         routing: {
                             request: {
                                 method: 'GET',
@@ -100,6 +101,7 @@ export class FlowAgenda implements INodeType {
                         name: 'Get',
                         value: 'get',
                         action: 'Get availability for a professional',
+                        description: 'Check available time slots for a specific professional on a given date',
                         routing: {
                             request: {
                                 method: 'POST',
@@ -127,6 +129,7 @@ export class FlowAgenda implements INodeType {
                         name: 'Create',
                         value: 'create',
                         action: 'Create a booking',
+                        description: 'Create a new appointment booking for a client with a professional at a specific time',
                         routing: {
                             request: {
                                 method: 'POST',
@@ -153,6 +156,7 @@ export class FlowAgenda implements INodeType {
                     },
                 },
                 default: '',
+                description: 'The unique identifier of the professional to check availability for',
                 routing: {
                     send: {
                         type: 'body',
@@ -172,6 +176,7 @@ export class FlowAgenda implements INodeType {
                     },
                 },
                 default: '',
+                description: 'The date to check availability for (ISO 8601 format)',
                 routing: {
                     send: {
                         type: 'body',
@@ -195,6 +200,7 @@ export class FlowAgenda implements INodeType {
                     },
                 },
                 default: '',
+                description: 'The unique identifier of the professional for the booking',
                 routing: {
                     send: {
                         type: 'body',
@@ -214,6 +220,7 @@ export class FlowAgenda implements INodeType {
                     },
                 },
                 default: '',
+                description: 'The full name of the client making the booking',
                 routing: {
                     send: {
                         type: 'body',
@@ -233,6 +240,7 @@ export class FlowAgenda implements INodeType {
                     },
                 },
                 default: '',
+                description: 'The date and time for the appointment (ISO 8601 format)',
                 routing: {
                     send: {
                         type: 'body',
@@ -258,6 +266,7 @@ export class FlowAgenda implements INodeType {
                         name: 'client_phone',
                         type: 'string',
                         default: '',
+                        description: 'The phone number of the client (optional)',
                         routing: {
                             send: {
                                 type: 'body',
