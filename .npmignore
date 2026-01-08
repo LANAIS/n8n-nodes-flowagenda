@@ -1,0 +1,23 @@
+# Source files
+nodes/
+credentials/
+*.ts
+tsconfig.json
+
+# Development files
+.git/
+.github/
+.vscode/
+.idea/
+
+# Test files
+tests/
+__tests__/
+*.test.ts
+*.spec.ts
+
+# Other
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

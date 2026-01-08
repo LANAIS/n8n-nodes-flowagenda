@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-flowagenda",
+  "version": "1.0.0",
+  "description": "n8n community node for Flow Agenda - booking and appointment management integration",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "flowagenda",
+    "appointments",
+    "booking",
+    "scheduling",
+    "calendar"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Antigravity",
+    "email": "dev@flowagenda.cloud"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LANAIS/n8n-nodes-flowagenda.git"
+  },
+  "homepage": "https://flowagenda.cloud",
+  "bugs": {
+    "url": "https://github.com/LANAIS/n8n-nodes-flowagenda/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "node -e \"require('fs').cpSync('nodes/FlowAgenda/flowagenda.svg', 'dist/nodes/FlowAgenda/flowagenda.svg')\"",
+    "dev": "tsc --watch",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prepublishOnly": "npm run build",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^18.16.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/FlowAgenda/FlowAgenda.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/FlowAgendaApi.credentials.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
